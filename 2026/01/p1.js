@@ -48,19 +48,35 @@ function mod(n, d) {
 	return ((n % d) + d) % d;
 }
 
+rl.on('line', parseLine);
+rl.on('close', calculate);
+
+
+
+
 let result = 0;
 let freq = [];
 
-rl.on('line', (function() {
-	return line => {
+function parseLine(line) {
 		let i = Number(line.trim());
 		if( freq[i] === undefined ) freq[i] = 1; else freq[i]++;
-	};
-})());
+}
 
-rl.on('close', ()=>{
-	let top3 = [0,0,0];
-	for(let i=0; i<freq.length; i++) {
+function calculate() {
+	let topCnt = 0,
+			topId  = [0,0,0];
+
+	for(let t=0; t<3; t++) {
+		for(let i=0; i<freq.length; i++) {
+			if(freq[i] > topCnt) {
+				topId[t] = i;
+				topCnt = freq[i];
+			}
+		}
+		freq[topId[t]] = topCnt = 0;
 	}
-});
 
+	console.log(topId.reduce((a,v)=>{
+		return a*v;
+	}, 1));
+}
