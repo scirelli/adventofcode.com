@@ -33,17 +33,17 @@ function parseLine(line) {
 }
 
 function calculate() {
-	let topCnt = 0,
+	let topCnt = 10000,
 			topId  = [0,0,0];
 
 	for(let t=0; t<3; t++) {
 		for(let i=0; i<freq.length; i++) {
-			if(freq[i] > topCnt) {
+			if(freq[i] < topCnt) {
 				topId[t] = i;
 				topCnt = freq[i];
 			}
 		}
-		freq[topId[t]] = topCnt = 0;
+		freq[topId[t]] = topCnt = 10000;
 	}
 
 	console.log(topId.reduce((a,v)=>{
